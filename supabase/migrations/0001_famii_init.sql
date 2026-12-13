@@ -27,7 +27,7 @@ create index if not exists records_history_lookup_idx on public.records_history 
 
 -- 3) The server sets the change time (devices' clocks are never trusted) and archives the old version.
 create or replace function public.records_before_write() returns trigger
-language plpgsql set search_path = '' as $$
+language plpgsql security definer set search_path = '' as $$
 begin
   new.updated_at := clock_timestamp();
   if tg_op = 'UPDATE' then
