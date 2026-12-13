@@ -9,7 +9,10 @@ import { useSyncExternalStore } from 'react';
 import { createClient } from '@supabase/supabase-js';
 import { DB, setDB, normalize, recalcChains, fp, fingerprints, COLLS, num } from './core.js';
 
-const URL_ = import.meta.env.VITE_SUPABASE_URL, KEY_ = import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY;
+import { SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY } from '../config.js';
+const E = import.meta.env;
+const URL_ = (E.VITE_SUPABASE_URL || E.NEXT_PUBLIC_SUPABASE_URL || SUPABASE_URL || '').trim();
+const KEY_ = (E.VITE_SUPABASE_PUBLISHABLE_KEY || E.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY || E.VITE_SUPABASE_ANON_KEY || E.NEXT_PUBLIC_SUPABASE_ANON_KEY || SUPABASE_PUBLISHABLE_KEY || '').trim();
 const testClient = typeof window !== 'undefined' ? window.__famiiTestClient : null;
 export const sb = testClient || (URL_ && KEY_ ? createClient(URL_, KEY_, { auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true } }) : null);
 export const MODE = sb ? 'cloud' : 'local';

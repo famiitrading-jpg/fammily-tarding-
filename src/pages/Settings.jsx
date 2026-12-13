@@ -12,7 +12,7 @@ export function StorageCard() {
   useStore();
   const tm = status.lastSync ? status.lastSync.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) : '';
   let head;
-  if (MODE === 'local') head = <div className="sc warn"><Icon n="cloud" s={26} /><div><b>Demo mode — saved in this browser only</b><small>The cloud database is not configured for this copy of the app.</small></div></div>;
+  if (MODE === 'local') head = <div className="sc warn"><Icon n="cloud" s={26} /><div><b>Demo mode — saved in this browser only</b><small>Not connected to the cloud database yet: the Supabase publishable key is missing (src/config.js or the Vercel setting VITE_SUPABASE_PUBLISHABLE_KEY). Entries made now stay in this browser only.</small></div></div>;
   else {
     const st = status.sync === 'syncing' || status.pending ? 'Saving…' : status.sync === 'offline' ? 'Offline — will sync automatically' : status.sync === 'error' ? 'Problem reaching the cloud — retrying' : 'Synced' + (tm ? ' at ' + tm : '');
     head = <div className={'sc ' + (status.sync === 'error' || status.sync === 'offline' ? 'err' : 'ok')}><Icon n="cloud" s={26} /><div><b>Cloud database · every device</b><small>{status.user ? status.user.email : ''} · {st}</small></div></div>;
